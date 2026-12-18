@@ -1556,6 +1556,12 @@ function processData(data) {
        в очереди: номер, имя, размер, кнопки ↑↓✕
        Если файлов нет — показывает заглушку
        ============================================= */
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
     function renderFileList() {
       const fileList = document.getElementById('fileList');
       fileList.innerHTML = '';
@@ -1581,7 +1587,7 @@ function processData(data) {
         item.innerHTML = `
           <span class="file-number">${index + 1}</span>
           <div class="file-info">
-            <div class="file-name">${file.name}</div>
+            <div class="file-name">${escapeHtml(file.name)}</div>
             <div class="file-size">${formatFileSize(file.size)}</div>
           </div>
           <div class="file-controls">
@@ -1923,15 +1929,12 @@ function processData(data) {
               `line-height: 1.3;`
             );
 
-            // Заменяем пробелы на &nbsp; — Word игнорирует обычные пробелы
-            let processedLine = line;
-            if (line.length > 0) {
-              processedLine = line.replace(/ /g, '&nbsp;');
-              // Табуляции → 4 &nbsp;
-              processedLine = processedLine.replace(/\t/g, '&nbsp;&nbsp;&nbsp;&nbsp;');
-            }
+            // Word игнорирует обычные пробелы — заменяем на неразрывные
+            const processedLine = line
+              .replace(/ /g, '\u00A0')
+              .replace(/\t/g, '\u00A0\u00A0\u00A0\u00A0');
 
-            p.innerHTML = processedLine;
+            p.textContent = processedLine;
             td.appendChild(p);
           });
 
@@ -1971,16 +1974,16 @@ function processData(data) {
         });
       }
 
-      /* --- Преобразование зачёркнутого текста (<del>) в <span> --- */
+      /* --- Преобразование зачёркнутого текста (<del>, <s>) в <span> --- */
       function convertStrikethroughForWord(container) {
-        const allDel = container.querySelectorAll('del');
+        const allDel = container.querySelectorAll('del, s');
 
         allDel.forEach(del => {
           const span = document.createElement('span');
           span.setAttribute('style', `text-decoration: line-through;`);
           span.textContent = del.textContent;
 
-          // Заменяем <del> на <span>
+          // Заменяем <del>/<s> на <span>
           del.parentNode.replaceChild(span, del);
         });
       }

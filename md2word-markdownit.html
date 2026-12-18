@@ -801,9 +801,9 @@
             <div class="settings-option">
               <label>
                 <input type="checkbox" id="optStrikethrough" checked>
-                <span data-i18n="optStrikethrough">Зачёркнутый текст</span>
+                <span data-i18n="optStrikethrough">Выделение (==текст==)</span>
               </label>
-              <div class="option-desc" data-i18n="optStrikethroughDesc">Поддержка ~~зачёркивания~~ через плагин markdown-it-mark</div>
+              <div class="option-desc" data-i18n="optStrikethroughDesc">Подсветка текста ==текст== через плагин markdown-it-mark (зачёркивание ~~текст~~ встроено в markdown-it)</div>
             </div>
             <div class="settings-option">
               <label>
@@ -848,7 +848,7 @@
                 <input type="checkbox" id="optCompleteHTMLDocument">
                 <span data-i18n="optCompleteHTMLDocument">Полный HTML-документ</span>
               </label>
-              <div class="option-desc" data-i18n="optCompleteHTMLDocumentDesc">Оборачивать вывод в <html><body>...</div>
+              <div class="option-desc" data-i18n="optCompleteHTMLDocumentDesc">Оборачивать вывод в &lt;html&gt;&lt;body&gt;...</div>
             </div>
             <div class="settings-option">
               <label>
@@ -897,7 +897,7 @@
                 <input type="checkbox" id="optXhtmlOut">
                 <span data-i18n="optXhtmlOut">XHTML-стиль тегов</span>
               </label>
-              <div class="option-desc" data-i18n="optXhtmlOutDesc">Выводить теги в XHTML-стиле (например, <br />) (опция xhtmlOut)</div>
+              <div class="option-desc" data-i18n="optXhtmlOutDesc">Выводить теги в XHTML-стиле (например, &lt;br /&gt;) (опция xhtmlOut)</div>
             </div>
             <div class="settings-option">
               <label>
@@ -1018,8 +1018,8 @@
           settingsGroup1Title: '📋 Основные возможности',
           optTasklists: 'Чекбоксы (task lists)',
           optTasklistsDesc: 'Поддержка чекбоксов (- [x]) через плагин markdown-it-task-lists',
-          optStrikethrough: 'Зачёркнутый текст',
-          optStrikethroughDesc: 'Поддержка ~~зачёркивания~~ через плагин markdown-it-mark',
+          optStrikethrough: 'Выделение (==текст==)',
+          optStrikethroughDesc: 'Подсветка текста ==текст== через плагин markdown-it-mark (зачёркивание ~~текст~~ встроено в markdown-it)',
           optSimpleLineBreaks: 'Простой перенос строк',
           optSimpleLineBreaksDesc: 'Перенос строки по одному \\n (опция breaks)',
           optHtmlTags: 'Разрешить HTML-теги',
@@ -1031,7 +1031,7 @@
           optOpenLinksInNewWindowDesc: 'Добавлять target="_blank" к ссылкам (постобработка)',
           settingsGroup3Title: '✨ Дополнительные возможности',
           optCompleteHTMLDocument: 'Полный HTML-документ',
-          optCompleteHTMLDocumentDesc: 'Оборачивать вывод в <html><body>...',
+          optCompleteHTMLDocumentDesc: 'Оборачивать вывод в &lt;html&gt;&lt;body&gt;...',
           optSubscript: 'Нижний индекс (H~2~O)',
           optSubscriptDesc: 'Поддержка синтаксиса ~ для нижнего индекса',
           optSuperscript: 'Верхний индекс (X^2^)',
@@ -1045,7 +1045,7 @@
           optTypographer: 'Типографские замены',
           optTypographerDesc: 'Заменяет кавычки, тире, многоточия на типографские символы (опция typographer)',
           optXhtmlOut: 'XHTML-стиль тегов',
-          optXhtmlOutDesc: 'Выводить теги в XHTML-стиле (например, <br />) (опция xhtmlOut)',
+          optXhtmlOutDesc: 'Выводить теги в XHTML-стиле (например, &lt;br /&gt;) (опция xhtmlOut)',
           optLangPrefix: 'Префикс языка для кода',
           optLangPrefixDesc: 'Префикс классов для блоков кода (опция langPrefix)',
           optQuotes: 'Кавычки для типографа',
@@ -1132,8 +1132,8 @@
           settingsGroup1Title: '📋 Basic Features',
           optTasklists: 'Task lists (checkboxes)',
           optTasklistsDesc: 'Support for checkboxes (- [x]) via markdown-it-task-lists plugin',
-          optStrikethrough: 'Strikethrough',
-          optStrikethroughDesc: 'Support for ~~strikethrough~~ via markdown-it-mark plugin',
+          optStrikethrough: 'Highlighting (==text==)',
+          optStrikethroughDesc: 'Highlight ==text== via markdown-it-mark plugin (~~strikethrough~~ is built into markdown-it)',
           optSimpleLineBreaks: 'Simple line breaks',
           optSimpleLineBreaksDesc: 'Line break on single \\n (breaks option)',
           optHtmlTags: 'Allow HTML tags',
@@ -1145,7 +1145,7 @@
           optOpenLinksInNewWindowDesc: 'Add target="_blank" to links (post-processing)',
           settingsGroup3Title: '✨ Additional Features',
           optCompleteHTMLDocument: 'Complete HTML document',
-          optCompleteHTMLDocumentDesc: 'Wrap output in <html><body>...',
+          optCompleteHTMLDocumentDesc: 'Wrap output in &lt;html&gt;&lt;body&gt;...',
           optSubscript: 'Subscript (H~2~O)',
           optSubscriptDesc: 'Support for ~ syntax for subscript',
           optSuperscript: 'Superscript (X^2^)',
@@ -1159,7 +1159,7 @@
           optTypographer: 'Typographic replacements',
           optTypographerDesc: 'Replaces quotes, dashes, ellipsis with typographic symbols (typographer option)',
           optXhtmlOut: 'XHTML-style tags',
-          optXhtmlOutDesc: 'Output tags in XHTML style (e.g., <br />) (xhtmlOut option)',
+          optXhtmlOutDesc: 'Output tags in XHTML style (e.g., &lt;br /&gt;) (xhtmlOut option)',
           optLangPrefix: 'Language prefix for code',
           optLangPrefixDesc: 'CSS class prefix for code blocks (langPrefix option)',
           optQuotes: 'Typography quotes',
@@ -1346,10 +1346,12 @@
       typographer: false,                        // Типографские замены
       quotes: '“”‘’'
     });
-    
+    // linkify-it v6 в markdown-it 15 не создаёт ссылки из голых доменов без этой опции
+    md.linkify.set({ fuzzyLink: true, fuzzyEmail: true });
+
     // Подключаем плагины
     md.use(window.markdownitTaskLists);          // Чекбоксы (- [x])
-    md.use(window.markdownitMark);               // Зачёркивание (~~текст~~)
+    md.use(window.markdownitMark);               // Выделение (==текст==)
     
     // Функция-обёртка для совместимости с существующим кодом
     let converter = {
@@ -1397,7 +1399,8 @@
         langPrefix: currentSettings.langPrefix,
         quotes: currentSettings.quotes
       });
-      
+      md.linkify.set({ fuzzyLink: true, fuzzyEmail: true });
+
       // Подключаем плагины в зависимости от настроек
       if (currentSettings.tasklists) {
         md.use(window.markdownitTaskLists);
@@ -1418,7 +1421,7 @@
         md.use(window.markdownitIns);
       }
       if (currentSettings.container) {
-        md.use(window.markdownitContainer);
+        ['warning', 'info', 'tip', 'note'].forEach(name => md.use(window.markdownitContainer, name));
       }
       
       // Обновляем обёртку converter с постобработкой
@@ -2200,6 +2203,12 @@ When the "xhtmlOut" option is enabled, tags will be self-closing: <br /> instead
        в очереди: номер, имя, размер, кнопки ↑↓✕
        Если файлов нет — показывает заглушку
        ============================================= */
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
     function renderFileList() {
       const fileList = document.getElementById('fileList');
       fileList.innerHTML = '';
@@ -2225,7 +2234,7 @@ When the "xhtmlOut" option is enabled, tags will be self-closing: <br /> instead
         item.innerHTML = `
           <span class="file-number">${index + 1}</span>
           <div class="file-info">
-            <div class="file-name">${file.name}</div>
+            <div class="file-name">${escapeHtml(file.name)}</div>
             <div class="file-size">${formatFileSize(file.size)}</div>
           </div>
           <div class="file-controls">
@@ -2568,15 +2577,12 @@ When the "xhtmlOut" option is enabled, tags will be self-closing: <br /> instead
               `line-height: 1.3;`
             );
 
-            // Заменяем пробелы на &nbsp; — Word игнорирует обычные пробелы
-            let processedLine = line;
-            if (line.length > 0) {
-              processedLine = line.replace(/ /g, '&nbsp;');
-              // Табуляции → 4 &nbsp;
-              processedLine = processedLine.replace(/\t/g, '&nbsp;&nbsp;&nbsp;&nbsp;');
-            }
+            // Word игнорирует обычные пробелы — заменяем на неразрывные
+            const processedLine = line
+              .replace(/ /g, '\u00A0')
+              .replace(/\t/g, '\u00A0\u00A0\u00A0\u00A0');
 
-            p.innerHTML = processedLine;
+            p.textContent = processedLine;
             td.appendChild(p);
           });
 
@@ -2616,16 +2622,16 @@ When the "xhtmlOut" option is enabled, tags will be self-closing: <br /> instead
         });
       }
 
-      /* --- Преобразование зачёркнутого текста (<del>) в <span> --- */
+      /* --- Преобразование зачёркнутого текста (<del>, <s>) в <span> --- */
       function convertStrikethroughForWord(container) {
-        const allDel = container.querySelectorAll('del');
+        const allDel = container.querySelectorAll('del, s');
 
         allDel.forEach(del => {
           const span = document.createElement('span');
           span.setAttribute('style', `text-decoration: line-through;`);
           span.textContent = del.textContent;
 
-          // Заменяем <del> на <span>
+          // Заменяем <del>/<s> на <span>
           del.parentNode.replaceChild(span, del);
         });
       }
@@ -3067,9 +3073,14 @@ ${els.preview.innerHTML}
       
       // Обработчик переключателя языка
       document.getElementById('langSelect').addEventListener('change', (e) => {
+        const wasExample = els.input.value === defaultExample
+          || els.input.value === defaultExampleEn
+          || els.input.value.trim() === '';
         i18n.setLang(e.target.value);
-        // Меняем пример в соответствии с выбранным языком
-        els.input.value = i18n.currentLang === 'en' ? defaultExampleEn : defaultExample;
+        // Меняем пример только если пользователь не редактирует свой документ
+        if (wasExample) {
+          els.input.value = i18n.currentLang === 'en' ? defaultExampleEn : defaultExample;
+        }
         convertMarkdown();
         // Обновляем счётчики и статус
         updateStats();

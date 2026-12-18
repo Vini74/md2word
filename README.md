@@ -18,8 +18,7 @@ The application is available in two versions with different Markdown parsing lib
   - Subscript and superscript
   - Definition lists
   - Inserted text (`++inserted++`)
-  - Custom containers
-  - MultiMarkdown tables
+  - Custom containers (`::: warning`, `::: info`, `::: tip`, `::: note`)
 - **File**: `md2word-markdownit.html`
 
 ### Version 2: showdown based (`md2word-showdown.html`)
@@ -95,11 +94,11 @@ The application is available in two versions with different Markdown parsing lib
 
 - Pure HTML/CSS/JavaScript, no server-side code
 - **Two parsing engine options**:
-  - **markdown-it version**: Uses markdown-it library with extensions for advanced Markdown features
+  - **markdown-it version**: Uses markdown-it 15.1.0 with extensions for advanced Markdown features
   - **showdown version**: Uses showdown.js library (simpler implementation)
 - Clipboard API for clipboard operations
 - **Images are converted to base64** for embedding in documents (works offline in Word)
-- **Code formatting preserves indentation** by replacing spaces with `&nbsp;`
+- **Code formatting preserves indentation** by replacing spaces with non-breaking spaces (U+00A0)
 - All data processed locally, works completely offline
 
 ## Running
@@ -132,8 +131,8 @@ Then open: `http://localhost:8000/md2word-markdownit.html` or `http://localhost:
 - `md2word-markdownit.html` – main application with markdown-it library
 - `md2word-showdown.html` – alternative application with showdown library
 - `lib/` – directory containing JavaScript libraries
-  - `markdown-it.min.js` and extensions – for markdown-it version
-  - `showdown.min.js` – for showdown version
+  - `markdown-it.min.js` (15.1.0) and extensions (deflist 4.0.0, mark/ins/container 4.0.0, sub/sup 2.0.0, task-lists 2.1.1) – for markdown-it version
+  - `showdown.min.js` (2.1.0) – for showdown version
 - `lib/icon256.png` – example image for embedding demonstration
 - `BigExample.md` – example of a complex Markdown document
 - `prompt.txt` – original requirements
@@ -163,7 +162,7 @@ Then open: `http://localhost:8000/md2word-markdownit.html` or `http://localhost:
 
 ## Limitations
 
-- Some advanced Markdown table features may not be supported
+- Advanced MultiMarkdown table syntax is not supported (markdown-it-multimd-table is incompatible with markdown-it 15)
 - Requires a modern browser with Clipboard API and Drag & Drop support
 - A local server is recommended for proper image loading
 - showdown version has more limited Markdown feature support
