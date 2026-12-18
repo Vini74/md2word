@@ -21,10 +21,10 @@
   - Пользовательские контейнеры (`::: warning`, `::: info`, `::: tip`, `::: note`)
 - **Файл**: `md2word-markdownit.html`
 
-### Версия 2: на основе showdown (`md2word-showdown.html`)
+### Версия 2: на основе showdown (legacy, `legacy/md2word-showdown.html`)
 - **Библиотека**: showdown.js
 - **Возможности**: Более простая и легковесная реализация
-- **Файл**: `md2word-showdown.html`
+- **Файл**: `legacy/md2word-showdown.html` (архив, не развивается)
 
 **Рекомендация**: Используйте версию на основе markdown-it для лучшей совместимости с расширенными возможностями Markdown.
 
@@ -65,7 +65,7 @@
 ## Как использовать
 
 ### Один файл
-1. Откройте `md2word-markdownit.html` или `md2word-showdown.html` в браузере или запустите локальный сервер (рекомендуется)
+1. Откройте `md2word-markdownit.html` в браузере или запустите локальный сервер (рекомендуется)
 2. Введите Markdown в текстовое поле или загрузите файл кнопкой «📂 Загрузить Markdown»
 3. Убедитесь, что включена опция «📊 Стили для Word» (для встраивания изображений)
 4. Нажмите «Конвертировать» (или дождитесь авто-конвертации)
@@ -73,7 +73,7 @@
 6. Вставьте (Ctrl+V) в Microsoft Word
 
 ### Множество файлов
-1. Откройте `md2word-markdownit.html` или `md2word-showdown.html` в браузере
+1. Откройте `md2word-markdownit.html` в браузере
 2. **Перетащите файлы** из проводника на панель «📑 Очередь файлов» **ИЛИ** нажмите «📂 Загрузить Markdown» и выберите несколько файлов
 3. Файлы автоматически объединятся и сконвертируются
 4. **Измените порядок** кнопками ↑ ↓ (конвертация выполнится автоматически)
@@ -95,7 +95,7 @@
 - Чистый HTML/CSS/JavaScript, без серверной части
 - **Два варианта движка парсинга**:
   - **Версия markdown-it**: Использует библиотеку markdown-it 15.1.0 с расширениями для расширенных возможностей Markdown
-  - **Версия showdown**: Использует библиотеку showdown.js (более простая реализация)
+  - **Версия showdown (legacy)**: Использует библиотеку showdown.js (более простая реализация, архив в `legacy/`)
 - Clipboard API для работы с буфером обмена
 - **Изображения конвертируются в base64** для встраивания в документ (работает без интернета в Word)
 - **Код форматируется с сохранением отступов** через замену пробелов на неразрывные пробелы (U+00A0)
@@ -105,7 +105,7 @@
 ## Запуск
 
 ### Простой способ (открытие файла)
-Просто откройте `md2word-markdownit.html` или `md2word-showdown.html` в браузере.
+Просто откройте `md2word-markdownit.html` в браузере (legacy-версия showdown: `legacy/md2word-showdown.html`).
 
 ⚠️ **Важно**: При открытии файла напрямую (`file://`) изображения могут не загружаться из-за ограничений CORS.
 
@@ -125,12 +125,12 @@ python -m http.server 8000 --bind 0.0.0.0
 npx http-server
 ```
 
-Затем откройте: `http://localhost:8000/md2word-markdownit.html` или `http://localhost:8000/md2word-showdown.html`
+Затем откройте: `http://localhost:8000/md2word-markdownit.html` (legacy-версия showdown: `http://localhost:8000/legacy/md2word-showdown.html`)
 
 ## Файлы проекта
 
 - `md2word-markdownit.html` — основное приложение с библиотекой markdown-it
-- `md2word-showdown.html` — альтернативное приложение с библиотекой showdown
+- `legacy/md2word-showdown.html` — архивное legacy-приложение с библиотекой showdown
 - `lib/` — директория с JavaScript библиотеками
   - `markdown-it.min.js` (15.1.0) и расширения (deflist 4.0.0, mark/ins/container 4.0.0, sub/sup 2.0.0, task-lists 2.1.1) — для версии markdown-it
   - `showdown.min.js` (2.1.0) — для версии showdown

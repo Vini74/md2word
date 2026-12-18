@@ -21,10 +21,10 @@ The application is available in two versions with different Markdown parsing lib
   - Custom containers (`::: warning`, `::: info`, `::: tip`, `::: note`)
 - **File**: `md2word-markdownit.html`
 
-### Version 2: showdown based (`md2word-showdown.html`)
+### Version 2: showdown based (legacy, `legacy/md2word-showdown.html`)
 - **Library**: showdown.js
 - **Features**: Simpler, more lightweight implementation
-- **File**: `md2word-showdown.html`
+- **File**: `legacy/md2word-showdown.html` (archived, not developed)
 
 **Recommendation**: Use the markdown-it version for better compatibility with advanced Markdown features.
 
@@ -65,7 +65,7 @@ The application is available in two versions with different Markdown parsing lib
 ## How to Use
 
 ### Single File
-1. Open `md2word-markdownit.html` or `md2word-showdown.html` in a browser or start a local server (recommended)
+1. Open `md2word-markdownit.html` in a browser or start a local server (recommended)
 2. Enter Markdown in the text area or load a file via "📂 Load Markdown"
 3. Make sure "📊 Styles for Word" option is enabled (for image embedding)
 4. Click "Convert" (or wait for auto-conversion)
@@ -73,7 +73,7 @@ The application is available in two versions with different Markdown parsing lib
 6. Paste (Ctrl+V) into Microsoft Word
 
 ### Multiple Files
-1. Open `md2word-markdownit.html` or `md2word-showdown.html` in a browser
+1. Open `md2word-markdownit.html` in a browser
 2. **Drop files** from your file explorer onto the "📑 File Queue" panel **OR** click "📂 Load Markdown" and select multiple files
 3. Files are automatically merged and converted
 4. **Reorder files** using ↑ ↓ buttons (auto-conversion triggers automatically)
@@ -95,7 +95,7 @@ The application is available in two versions with different Markdown parsing lib
 - Pure HTML/CSS/JavaScript, no server-side code
 - **Two parsing engine options**:
   - **markdown-it version**: Uses markdown-it 15.1.0 with extensions for advanced Markdown features
-  - **showdown version**: Uses showdown.js library (simpler implementation)
+  - **showdown version (legacy)**: Uses showdown.js library (simpler implementation, archived in `legacy/`)
 - Clipboard API for clipboard operations
 - **Images are converted to base64** for embedding in documents (works offline in Word)
 - **Code formatting preserves indentation** by replacing spaces with non-breaking spaces (U+00A0)
@@ -104,7 +104,7 @@ The application is available in two versions with different Markdown parsing lib
 ## Running
 
 ### Simple method (open file)
-Just open `md2word-markdownit.html` or `md2word-showdown.html` in a browser.
+Just open `md2word-markdownit.html` in a browser (legacy showdown version: `legacy/md2word-showdown.html`).
 
 ⚠️ **Important**: When opening the file directly (`file://`), images may not load due to CORS restrictions.
 
@@ -124,12 +124,12 @@ Or use npx:
 npx http-server
 ```
 
-Then open: `http://localhost:8000/md2word-markdownit.html` or `http://localhost:8000/md2word-showdown.html`
+Then open: `http://localhost:8000/md2word-markdownit.html` (legacy showdown version: `http://localhost:8000/legacy/md2word-showdown.html`)
 
 ## Project Files
 
 - `md2word-markdownit.html` – main application with markdown-it library
-- `md2word-showdown.html` – alternative application with showdown library
+- `legacy/md2word-showdown.html` – archived legacy application with showdown library
 - `lib/` – directory containing JavaScript libraries
   - `markdown-it.min.js` (15.1.0) and extensions (deflist 4.0.0, mark/ins/container 4.0.0, sub/sup 2.0.0, task-lists 2.1.1) – for markdown-it version
   - `showdown.min.js` (2.1.0) – for showdown version
